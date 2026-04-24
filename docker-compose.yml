@@ -1,0 +1,43 @@
+services:
+  api:
+    build: .
+    container_name: driver-matching-api
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_USER=user
+      - DATABASE_PASSWORD=password
+      - DATABASE_NAME=driver_matching
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=May_Your_Coffee_Kick_in_Before_Reality_Does
+      - JWT_EXPIRATION=3600s
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:15
+    container_name: driver-matching-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: driver_matching
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: driver-matching-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:

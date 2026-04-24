@@ -1,0 +1,40 @@
+{
+	"info": {
+		"_postman_id": "8e9b9b8b-1039-4b8b-b739-5365a9a8a425",
+		"name": "Driver Matching - Socket.IO",
+		"description": "Dedicated Socket.IO collection for the Driver Matching System.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Driver Socket Connection",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "ws://localhost:3000/socket.io/?EIO=4&transport=websocket",
+					"protocol": "ws",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"socket.io",
+						""
+					],
+					"query": [
+						{
+							"key": "EIO",
+							"value": "4"
+						},
+						{
+							"key": "transport",
+							"value": "websocket"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
